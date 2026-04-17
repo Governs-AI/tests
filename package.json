@@ -1,0 +1,22 @@
+{
+  "name": "@governs-ai/tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GovernsAI end-to-end (Playwright) and load (k6) test suite",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:load": "k6 run load/precheck-baseline.js",
+    "install-browsers": "playwright install --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

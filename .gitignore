@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.local
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+
+# k6 output
+k6-summary.json
+k6-result.json
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
