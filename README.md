@@ -38,10 +38,27 @@ npx playwright test e2e/smoke.spec.ts
 ```bash
 npm run test:load
 # or directly:
-PRECHECK_BASE_URL=http://localhost:8080 k6 run load/precheck-baseline.js
+PRECHECK_BASE_URL=http://localhost:3080 k6 run load/precheck-baseline.js
 ```
 
-Record a new baseline under `load/baselines/YYYY-MM-DD-<label>.json`. Baselines are append-only — never overwrite existing files.
+The `precheck-baseline.js` script ramps from 10 to 1000 RPS over 5 minutes
+against `POST /api/v1/precheck`, asserting P99 < 50ms and error rate < 0.1%
+(TASKS.md §2.5g). The k6 summary is written to `load/baselines/precheck-latest.json`
+by default — override with `SUMMARY_PATH=…`.
+
+Record a new baseline under `load/baselines/precheck-YYYY-MM-DD.json`.
+Baselines are append-only — never overwrite existing files. The
+`load-precheck` workflow publishes new baselines automatically on its weekly
+run (or on a `workflow_dispatch` with `commit_baseline=true`).
+
+Regression gate:
+
+```bash
+node load/compare-baseline.mjs --summary load/baselines/precheck-latest.json
+```
+
+Fails if P99 latency regressed more than 20% vs the most recent committed
+baseline, or the error rate crossed the 0.1% SLO.
 
 ## Required environment variables
 
@@ -56,4 +73,8 @@ See `.env.example` for the full list.
 
 ## CI
 
-E2E runs nightly and on every release tag; load tests run weekly. Contract checks run on every PR to `precheck`, `typescript-sdk`, `python-sdk`, and `docs`. Pipelines live in `.github/workflows/` in each consuming repo.
+E2E runs nightly and on every release tag; load tests run weekly via
+`.github/workflows/load-precheck.yml` (Mondays 07:00 UTC) with a
+`workflow_dispatch` override. Contract checks run on every PR to `precheck`,
+`typescript-sdk`, `python-sdk`, and `docs`. Pipelines live in
+`.github/workflows/` in each consuming repo.

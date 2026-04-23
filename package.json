@@ -9,6 +9,7 @@
     "test:e2e": "playwright test",
     "test:ui": "playwright test --ui",
     "test:load": "k6 run load/precheck-baseline.js",
+    "test:load:regression": "node load/compare-baseline.mjs --summary load/baselines/precheck-latest.json",
     "install-browsers": "playwright install --with-deps"
   },
   "devDependencies": {
