@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "source": "seed",
+    "note": "Seed baseline — not a measured run. Mirrors the SLO thresholds from TASKS.md §2.5g (P99 < 50ms, error rate < 0.1%) so the compare-baseline.mjs regression gate has an anchor on its first CI execution. The next successful weekly run of `.github/workflows/load-precheck.yml` will append a real baseline at load/baselines/precheck-YYYY-MM-DD.json alongside this file; baselines are append-only — never overwrite.",
+    "recorded_at": "2026-04-23T00:00:00Z",
+    "recorded_by": "Forge",
+    "issue": "GOV-566",
+    "scenario": "ramp 10 -> 1000 RPS over 5 minutes, POST /api/v1/precheck"
+  },
+  "metrics": {
+    "http_req_duration": {
+      "values": {
+        "avg": 18.0,
+        "min": 2.0,
+        "med": 15.0,
+        "max": 120.0,
+        "p(90)": 35.0,
+        "p(95)": 42.0,
+        "p(99)": 50.0
+      }
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0.0005,
+        "passes": 0,
+        "fails": 0
+      }
+    },
+    "http_reqs": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "checks": {
+      "values": {
+        "rate": 0.999,
+        "passes": 0,
+        "fails": 0
+      }
+    }
+  }
+}
